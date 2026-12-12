@@ -272,6 +272,75 @@ button {
   cursor: default;
 }
 
+/* Start button and timer */
+.game-controls {
+  width: min(100%, 600px);
+  margin: 1.25rem auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
+  gap: 0.85rem;
+}
+
+.btnStart {
+  min-width: 0;
+  min-height: 3.5rem;
+  padding: 0.8rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 0.9rem;
+  background: var(--color-accent);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.2);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.btnStart:hover {
+  transform: translateY(-1px);
+  background: #6d28d9;
+  box-shadow: 0 8px 22px rgba(124, 58, 237, 0.3);
+}
+
+.btnStart:active {
+  transform: translateY(0);
+}
+
+.btnStart:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.game-timer {
+  min-width: 0;
+  min-height: 3.5rem;
+  padding: 0.65rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.9rem;
+  background: rgba(17, 17, 35, 0.82);
+}
+
+.game-timer-label {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.game-timer-value {
+  color: var(--color-text);
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
 /* Footer */
 footer {
   padding: 1rem;
@@ -357,6 +426,23 @@ footer p::after {
   .game-info-restart {
     font-size: 0.85rem;
   }
+
+  .game-controls {
+    gap: 0.5rem;
+  }
+
+  .btnStart,
+  .game-timer {
+    min-height: 3.25rem;
+  }
+
+  .btnStart {
+    padding-inline: 0.75rem;
+  }
+
+  .game-timer {
+    padding-inline: 0.7rem;
+  }
 }
 
 @media (max-width: 360px) {
@@ -395,6 +481,31 @@ footer p::after {
   .game-info-attempts,
   .game-info-restart {
     padding-inline: 0.2rem;
+  }
+
+  .game-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+
+  .btnStart {
+    padding-inline: 0.35rem;
+    font-size: 0.82rem;
+  }
+
+  .game-timer {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.1rem;
+    padding: 0.35rem 0.2rem;
+  }
+
+  .game-timer-label {
+    font-size: 0.65rem;
+  }
+
+  .game-timer-value {
+    font-size: 1rem;
   }
 
   .game-info h2 {
