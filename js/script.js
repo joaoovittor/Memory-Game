@@ -5,6 +5,7 @@ const pairsCount = document.querySelector(".pairs-count");
 const attemptsCount = document.querySelector(".attempts-count");
 const time = document.querySelector(".game-timer-value");
 const boardContainer = document.querySelector(".game-board");
+const statusMessage = document.querySelector(".game-intro p");
 
 //creation of the cards
 function creatModel({ text, classe, ariaLabel, type }) {
@@ -56,12 +57,21 @@ function createBoard() {
       if (flippedCards.length === 2) {
         lockBoard = true;
         const [card1, card2] = flippedCards;
+        attempts++;
+        attemptsCount.textContent = attempts;
 
         if (card1.innerHTML === card2.innerHTML) {
           card1.classList.add("matched");
           card2.classList.add("matched");
+          pairs++;
+          pairsCount.textContent = pairs;
           flippedCards = [];
           lockBoard = false;
+          if (pairs === icons.length) {
+            statusMessage.textContent = "Congratulations! You found all pairs!";
+            clearInterval(timerInterval);
+            gameStarted = false;
+          }
         } else {
           timeLeft -= 15;
           updateTimerDisplay();
@@ -85,8 +95,11 @@ let timeLeft = 120;
 let timerInterval;
 let flippedCards = [];
 let lockBoard = false;
+let pairs = 0;
+let attempts = 0;
 function updateTimerDisplay() {
   if (timeLeft <= 0) {
+    statusMessage.textContent = "Time's up! You didn't find all pairs.";
     timeLeft = 0;
     clearInterval(timerInterval);
     gameStarted = false;
