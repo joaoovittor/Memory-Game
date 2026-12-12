@@ -43,8 +43,36 @@ function createBoard() {
     });
     boardContainer.appendChild(card);
     card.addEventListener("click", () => {
-      if (!gameStarted) return;
+      if (
+        !gameStarted ||
+        lockBoard ||
+        card.classList.contains("flipped") ||
+        card.classList.contains("matched")
+      )
+        return;
+
       card.classList.add("flipped");
+      flippedCards.push(card);
+      if (flippedCards.length === 2) {
+        lockBoard = true;
+        const [card1, card2] = flippedCards;
+
+        if (card1.innerHTML === card2.innerHTML) {
+          card1.classList.add("matched");
+          card2.classList.add("matched");
+          flippedCards = [];
+          lockBoard = false;
+        } else {
+          timeLeft -= 15;
+          updateTimerDisplay();
+          setTimeout(() => {
+            card1.classList.remove("flipped");
+            card2.classList.remove("flipped");
+            flippedCards = [];
+            lockBoard = false;
+          }, 1000);
+        }
+      }
     });
   });
 }
@@ -55,6 +83,18 @@ createBoard();
 let gameStarted = false;
 let timeLeft = 120;
 let timerInterval;
+let flippedCards = [];
+let lockBoard = false;
+function updateTimerDisplay() {
+  if (timeLeft <= 0) {
+    timeLeft = 0;
+    clearInterval(timerInterval);
+    gameStarted = false;
+  }
+  const minutes = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+  const seconds = String(timeLeft % 60).padStart(2, "0");
+  time.textContent = `${minutes}:${seconds}`;
+}
 
 btnStart.addEventListener("click", () => {
   createBoard();
@@ -69,14 +109,7 @@ btnStart.addEventListener("click", () => {
 
     timerInterval = setInterval(() => {
       timeLeft--;
-      const minutes = String(Math.floor(timeLeft / 60)).padStart(2, "0");
-      const seconds = String(timeLeft % 60).padStart(2, "0");
-      time.textContent = `${minutes}:${seconds}`;
-
-      if (timeLeft <= 0) {
-        clearInterval(timerInterval);
-        gameStarted = false;
-      }
+      updateTimerDisplay();
     }, 1000);
   }, 2000);
 });
