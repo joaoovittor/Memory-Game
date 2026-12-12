@@ -93,10 +93,12 @@ createBoard();
 let gameStarted = false;
 let timeLeft = 120;
 let timerInterval;
+let previewTimeout;
 let flippedCards = [];
 let lockBoard = false;
 let pairs = 0;
 let attempts = 0;
+
 function updateTimerDisplay() {
   if (timeLeft <= 0) {
     statusMessage.textContent = "Time's up! You didn't find all pairs.";
@@ -110,13 +112,14 @@ function updateTimerDisplay() {
 }
 
 btnStart.addEventListener("click", () => {
+  statusMessage.textContent = "Find the matching pairs of cards!";
   createBoard();
   btnStart.disabled = true;
 
   const allCards = boardContainer.querySelectorAll("button");
   allCards.forEach((card) => card.classList.add("flipped"));
 
-  setTimeout(() => {
+  previewTimeout = setTimeout(() => {
     allCards.forEach((card) => card.classList.remove("flipped"));
     gameStarted = true;
 
@@ -125,4 +128,25 @@ btnStart.addEventListener("click", () => {
       updateTimerDisplay();
     }, 1000);
   }, 2000);
+});
+
+//Restart Button
+btnRestart.addEventListener("click", () => {
+  clearInterval(timerInterval);
+  clearTimeout(previewTimeout);
+
+  gameStarted = false;
+  timeLeft = 120;
+  flippedCards = [];
+  lockBoard = false;
+  pairs = 0;
+  attempts = 0;
+
+  pairsCount.textContent = 0;
+  attemptsCount.textContent = 0;
+  statusMessage.textContent = "Find the matching pairs of cards!";
+  updateTimerDisplay();
+
+  btnStart.disabled = false;
+  createBoard();
 });
