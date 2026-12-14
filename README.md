@@ -51,7 +51,7 @@ Because this project uses **ES6 Modules (`type="module"`)**, you need a local de
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/joaoovittor/Memory-Game
    ```
 2. Navigate to the project folder:
    ```bash
