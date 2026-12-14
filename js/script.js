@@ -115,6 +115,9 @@ function updateTimerDisplay() {
 }
 
 btnStart.addEventListener("click", () => {
+  clearTimeout(warningTimeout);
+  startMessage.classList.remove("active");
+
   statusMessage.textContent = "Find the matching pairs of cards!";
   createBoard();
   btnStart.disabled = true;
