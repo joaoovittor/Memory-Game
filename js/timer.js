@@ -3,7 +3,9 @@ import { time } from "./dom.js";
 const INITIAL_TIME = 120;
 let timeLeft = INITIAL_TIME;
 let timerInterval;
-let elapsedSeconds = 0;
+let countdownElapsedSeconds = 0;
+let penaltySeconds = 0;
+let countdownStartedAt = null;
 
 export function formatTime(secondsTotal) {
   const safeSeconds = Math.max(0, secondsTotal);
@@ -17,22 +19,45 @@ export function getTimeLeft() {
 }
 
 export function getTimeSpentFormatted() {
-  return formatTime(elapsedSeconds);
+  return formatTime(INITIAL_TIME - timeLeft);
+}
+
+function updateCountdownElapsed() {
+  if (countdownStartedAt !== null) {
+    countdownElapsedSeconds = Math.floor(
+      (Date.now() - countdownStartedAt) / 1000,
+    );
+  }
 }
 
 export function stopTimer() {
   clearInterval(timerInterval);
+  updateCountdownElapsed();
+  if (countdownStartedAt !== null) {
+    timeLeft = Math.max(
+      0,
+      INITIAL_TIME - penaltySeconds - countdownElapsedSeconds,
+    );
+    time.textContent = formatTime(timeLeft);
+  }
+  countdownStartedAt = null;
 }
 
 export function resetTimer() {
   stopTimer();
   timeLeft = INITIAL_TIME;
-  elapsedSeconds = 0;
+  countdownElapsedSeconds = 0;
+  penaltySeconds = 0;
   time.textContent = formatTime(timeLeft);
 }
 
 export function penalizeTime(seconds, onTimeUp) {
-  timeLeft -= seconds;
+  updateCountdownElapsed();
+  penaltySeconds += seconds;
+  timeLeft = Math.max(
+    0,
+    INITIAL_TIME - penaltySeconds - countdownElapsedSeconds,
+  );
   if (timeLeft <= 0) {
     timeLeft = 0;
     stopTimer();
@@ -45,9 +70,17 @@ export function penalizeTime(seconds, onTimeUp) {
 
 export function startTimer(onTimeUp) {
   stopTimer();
+  countdownElapsedSeconds = 0;
+  penaltySeconds = 0;
+  countdownStartedAt = Date.now();
+  timeLeft = INITIAL_TIME;
+
   timerInterval = setInterval(() => {
-    elapsedSeconds++;
-    timeLeft--;
+    updateCountdownElapsed();
+    timeLeft = Math.max(
+      0,
+      INITIAL_TIME - penaltySeconds - countdownElapsedSeconds,
+    );
     if (timeLeft <= 0) {
       timeLeft = 0;
       stopTimer();

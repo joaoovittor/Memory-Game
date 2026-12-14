@@ -65,7 +65,10 @@ export default function initGame() {
 
   function createBoard() {
     boardContainer.innerHTML = "";
-    deck.sort(() => Math.random() - 0.5);
+    for (let index = deck.length - 1; index > 0; index--) {
+      const randomIndex = Math.floor(Math.random() * (index + 1));
+      [deck[index], deck[randomIndex]] = [deck[randomIndex], deck[index]];
+    }
 
     deck.forEach((icon) => {
       const card = creatModel({
