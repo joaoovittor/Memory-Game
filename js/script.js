@@ -9,6 +9,8 @@ const time = document.querySelector(".game-timer-value");
 const boardContainer = document.querySelector(".game-board");
 const statusMessage = document.querySelector(".game-intro p");
 const startMessage = document.querySelector(".startNotice");
+const victoryMessage = document.querySelector(".congratulationsNotice");
+const timeMessage = document.querySelector(".timeNotice");
 
 //creation of the cards
 function creatModel({ text, classe, ariaLabel, type }) {
@@ -70,6 +72,15 @@ function createBoard() {
           flippedCards = [];
           lockBoard = false;
           if (pairs === icons.length) {
+            const timeSpent = 120 - timeLeft;
+            const minutes = String(Math.floor(timeSpent / 60)).padStart(2, "0");
+            const seconds = String(timeSpent % 60).padStart(2, "0");
+            victoryMessage.textContent = `Congratulations on finding all the pairs, you took ${minutes}:${seconds}`;
+            victoryMessage.classList.add("active");
+            clearTimeout(endNoticeTimeout);
+            endNoticeTimeout = setTimeout(() => {
+              victoryMessage.classList.remove("active");
+            }, 4000);
             statusMessage.textContent = "Congratulations! You found all pairs!";
             clearInterval(timerInterval);
             gameStarted = false;
@@ -97,6 +108,7 @@ let timeLeft = 120;
 let timerInterval;
 let previewTimeout;
 let warningTimeout;
+let endNoticeTimeout;
 let flippedCards = [];
 let lockBoard = false;
 let pairs = 0;
@@ -108,6 +120,12 @@ function updateTimerDisplay() {
     timeLeft = 0;
     clearInterval(timerInterval);
     gameStarted = false;
+
+    timeMessage.classList.add("active");
+    clearTimeout(endNoticeTimeout);
+    endNoticeTimeout = setTimeout(() => {
+      timeMessage.classList.remove("active");
+    }, 4000);
   }
   const minutes = String(Math.floor(timeLeft / 60)).padStart(2, "0");
   const seconds = String(timeLeft % 60).padStart(2, "0");
@@ -115,6 +133,9 @@ function updateTimerDisplay() {
 }
 
 btnStart.addEventListener("click", () => {
+  clearTimeout(endNoticeTimeout);
+  victoryMessage.classList.remove("active");
+  timeMessage.classList.remove("active");
   clearTimeout(warningTimeout);
   startMessage.classList.remove("active");
 
@@ -138,6 +159,9 @@ btnStart.addEventListener("click", () => {
 
 //Restart Button
 btnRestart.addEventListener("click", () => {
+  clearTimeout(endNoticeTimeout);
+  victoryMessage.classList.remove("active");
+  timeMessage.classList.remove("active");
   clearInterval(timerInterval);
   clearTimeout(previewTimeout);
 
