@@ -73,6 +73,7 @@ function createBoard() {
           flippedCards = [];
           lockBoard = false;
           if (pairs === icons.length) {
+            btnStart.disabled = false;
             const timeSpent = 120 - timeLeft;
             const minutes = String(Math.floor(timeSpent / 60)).padStart(2, "0");
             const seconds = String(timeSpent % 60).padStart(2, "0");
@@ -118,6 +119,7 @@ let attempts = 0;
 
 function updateTimerDisplay() {
   if (timeLeft <= 0) {
+    btnStart.disabled = false;
     statusMessage.textContent = "Time's up! You didn't find all pairs.";
     timeLeft = 0;
     clearInterval(timerInterval);
@@ -141,7 +143,14 @@ btnStart.addEventListener("click", () => {
   timeMessage.classList.remove("active");
   clearTimeout(warningTimeout);
   startMessage.classList.remove("active");
-
+  timeLeft = 120;
+  flippedCards = [];
+  lockBoard = false;
+  pairs = 0;
+  attempts = 0;
+  pairsCount.textContent = 0;
+  attemptsCount.textContent = 0;
+  updateTimerDisplay();
   statusMessage.textContent = "Find the matching pairs of cards!";
   createBoard();
   btnStart.disabled = true;
