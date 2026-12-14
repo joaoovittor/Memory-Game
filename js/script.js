@@ -32,7 +32,7 @@ function createBoard() {
 
   deck.forEach((icon) => {
     const card = creatModel({
-      text: `<img src="${icon}" alt="card icon">`,
+      text: `<img src="${icon}" alt="card icon" draggable="false"> `,
       ariaLabel: "Virar carta",
       type: "button",
     });
