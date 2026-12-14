@@ -25,8 +25,10 @@ import {
 
 export default function initGame() {
   let gameStarted = false;
+  let gameEnded = false;
   let isPreviewing = false;
   let previewTimeout;
+  let mismatchTimeout;
   let flippedCards = [];
   let lockBoard = false;
   let pairs = 0;
@@ -36,6 +38,7 @@ export default function initGame() {
 
   function handleTimeUp() {
     btnStart.disabled = false;
+    gameEnded = true;
     statusMessage.textContent = "Time's up! You didn't find all pairs.";
     gameStarted = false;
     showTimeUpNotice();
@@ -43,10 +46,12 @@ export default function initGame() {
 
   function resetMatchState() {
     clearTimeout(previewTimeout);
+    clearTimeout(mismatchTimeout);
     hideAllNotices();
     resetTimer();
 
     gameStarted = false;
+    gameEnded = false;
     isPreviewing = false;
     flippedCards = [];
     lockBoard = false;
@@ -74,8 +79,8 @@ export default function initGame() {
       card.addEventListener("click", () => {
         if (isPreviewing) return;
 
-        if (!gameStarted || getTimeLeft() <= 0) {
-          showStartNotice();
+        if (!gameStarted) {
+          if (!gameEnded) showStartNotice();
           return;
         }
 
@@ -105,6 +110,8 @@ export default function initGame() {
             lockBoard = false;
 
             if (pairs === icons.length) {
+              clearTimeout(mismatchTimeout);
+              gameEnded = true;
               btnStart.disabled = false;
               stopTimer();
               gameStarted = false;
@@ -114,12 +121,20 @@ export default function initGame() {
             }
           } else {
             penalizeTime(15, handleTimeUp);
-            setTimeout(() => {
-              card1.classList.remove("flipped");
-              card2.classList.remove("flipped");
+            clearTimeout(mismatchTimeout);
+            if (getTimeLeft() > 0) {
+              mismatchTimeout = setTimeout(() => {
+                card1.classList.remove("flipped");
+                card2.classList.remove("flipped");
+                flippedCards = [];
+                lockBoard = false;
+              }, 1000);
+            } else {
               flippedCards = [];
               lockBoard = false;
-            }, 1000);
+              card1.classList.remove("flipped");
+              card2.classList.remove("flipped");
+            }
           }
         }
       });

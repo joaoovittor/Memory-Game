@@ -3,6 +3,7 @@ import { time } from "./dom.js";
 const INITIAL_TIME = 120;
 let timeLeft = INITIAL_TIME;
 let timerInterval;
+let elapsedSeconds = 0;
 
 export function formatTime(secondsTotal) {
   const safeSeconds = Math.max(0, secondsTotal);
@@ -16,7 +17,7 @@ export function getTimeLeft() {
 }
 
 export function getTimeSpentFormatted() {
-  return formatTime(INITIAL_TIME - timeLeft);
+  return formatTime(elapsedSeconds);
 }
 
 export function stopTimer() {
@@ -26,6 +27,7 @@ export function stopTimer() {
 export function resetTimer() {
   stopTimer();
   timeLeft = INITIAL_TIME;
+  elapsedSeconds = 0;
   time.textContent = formatTime(timeLeft);
 }
 
@@ -44,6 +46,7 @@ export function penalizeTime(seconds, onTimeUp) {
 export function startTimer(onTimeUp) {
   stopTimer();
   timerInterval = setInterval(() => {
+    elapsedSeconds++;
     timeLeft--;
     if (timeLeft <= 0) {
       timeLeft = 0;
