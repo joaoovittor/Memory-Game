@@ -1,3 +1,5 @@
+import { icons } from "./data.js";
+
 //selection of elements
 const btnStart = document.querySelector(".btnStart");
 const btnRestart = document.querySelector(".game-info-restart");
@@ -6,6 +8,7 @@ const attemptsCount = document.querySelector(".attempts-count");
 const time = document.querySelector(".game-timer-value");
 const boardContainer = document.querySelector(".game-board");
 const statusMessage = document.querySelector(".game-intro p");
+const startMessage = document.querySelector(".startNotice");
 
 //creation of the cards
 function creatModel({ text, classe, ariaLabel, type }) {
@@ -21,16 +24,7 @@ function creatModel({ text, classe, ariaLabel, type }) {
 
   return element;
 }
-const icons = [
-  "./icon/alien.png",
-  "./icon/diamond.png",
-  "./icon/joystick.png",
-  "./icon/king.png",
-  "./icon/rocket.png",
-  "./icon/ray.png",
-  "./icon/heart.png",
-  "./icon/planet.png",
-];
+
 const deck = [...icons, ...icons];
 function createBoard() {
   boardContainer.innerHTML = "";
@@ -44,6 +38,14 @@ function createBoard() {
     });
     boardContainer.appendChild(card);
     card.addEventListener("click", () => {
+      if (!gameStarted || timeLeft <= 0) {
+        startMessage.classList.add("active");
+        clearTimeout(warningTimeout);
+        warningTimeout = setTimeout(() => {
+          startMessage.classList.remove("active");
+        }, 2000);
+        return;
+      }
       if (
         !gameStarted ||
         lockBoard ||
@@ -94,6 +96,7 @@ let gameStarted = false;
 let timeLeft = 120;
 let timerInterval;
 let previewTimeout;
+let warningTimeout;
 let flippedCards = [];
 let lockBoard = false;
 let pairs = 0;
