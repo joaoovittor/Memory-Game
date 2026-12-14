@@ -532,7 +532,9 @@ footer p::after {
   }
 }
 
-.startNotice {
+.startNotice,
+.congratulationsNotice,
+.timeNotice {
   position: fixed;
   z-index: 300;
   top: 50%;
@@ -562,7 +564,9 @@ footer p::after {
     visibility 0s linear 0.3s;
 }
 
-.startNotice.active {
+.startNotice.active,
+.congratulationsNotice.active,
+.timeNotice.active {
   visibility: visible;
   opacity: 1;
   transform: translate(-50%, -50%);
