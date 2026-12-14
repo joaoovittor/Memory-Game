@@ -40,6 +40,7 @@ function createBoard() {
     });
     boardContainer.appendChild(card);
     card.addEventListener("click", () => {
+      if (isPreviewing) return;
       if (!gameStarted || timeLeft <= 0) {
         startMessage.classList.add("active");
         clearTimeout(warningTimeout);
@@ -104,6 +105,7 @@ createBoard();
 
 //game start button
 let gameStarted = false;
+let isPreviewing = false;
 let timeLeft = 120;
 let timerInterval;
 let previewTimeout;
@@ -133,6 +135,7 @@ function updateTimerDisplay() {
 }
 
 btnStart.addEventListener("click", () => {
+  isPreviewing = true;
   clearTimeout(endNoticeTimeout);
   victoryMessage.classList.remove("active");
   timeMessage.classList.remove("active");
@@ -147,6 +150,7 @@ btnStart.addEventListener("click", () => {
   allCards.forEach((card) => card.classList.add("flipped"));
 
   previewTimeout = setTimeout(() => {
+    isPreviewing = false;
     allCards.forEach((card) => card.classList.remove("flipped"));
     gameStarted = true;
 
@@ -166,6 +170,7 @@ btnRestart.addEventListener("click", () => {
   clearTimeout(previewTimeout);
 
   gameStarted = false;
+  isPreviewing = false;
   timeLeft = 120;
   flippedCards = [];
   lockBoard = false;
